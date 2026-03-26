@@ -73,7 +73,7 @@ def get_email_pipeline():
             ngram_range=(1, 2),
             sublinear_tf=True
         )),
-        ('clf', LogisticRegression(max_iter=1000, class_weight='balanced'))
+        ('clf', LogisticRegression(max_iter=1000))
     ])
 
 def get_file_pipeline():

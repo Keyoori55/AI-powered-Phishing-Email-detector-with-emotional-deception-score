@@ -839,3 +839,130 @@
 2026-03-26 10:22:04,110 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 10:22:04] "GET /dashboard HTTP/1.1" 200 -
 2026-03-26 10:22:04,130 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 10:22:04] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
 2026-03-26 10:22:04,132 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 10:22:04] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:16:20,959 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 18:17:45,012 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 18:18:53,058 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 18:18:57,488 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-26 18:18:57,489 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-26 18:18:57,494 - werkzeug - INFO -  * Restarting with stat
+2026-03-26 18:19:00,453 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 18:19:04,645 - werkzeug - WARNING -  * Debugger is active!
+2026-03-26 18:19:04,665 - werkzeug - INFO -  * Debugger PIN: 493-363-047
+2026-03-26 18:19:43,635 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:19:43] "GET / HTTP/1.1" 200 -
+2026-03-26 18:19:43,794 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:19:43] "GET /static/css/styles.css HTTP/1.1" 200 -
+2026-03-26 18:19:43,847 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:19:43] "GET /static/js/scripts.js HTTP/1.1" 200 -
+2026-03-26 18:19:44,376 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:19:44] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-26 18:22:00,141 - PhishingDetector - INFO - Analyzing URL: noreply@masaischool.com
+2026-03-26 18:22:04,208 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:04] "POST /api/scan/url HTTP/1.1" 200 -
+2026-03-26 18:22:43,683 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:43] "POST /api/scan/email HTTP/1.1" 200 -
+2026-03-26 18:22:48,126 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:48] "[32mGET /dashboard HTTP/1.1[0m" 302 -
+2026-03-26 18:22:48,307 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:48] "GET /login HTTP/1.1" 200 -
+2026-03-26 18:22:48,373 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:48] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:22:48,382 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:22:48] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:23:13,486 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:13] "GET /what-is-phishing HTTP/1.1" 200 -
+2026-03-26 18:23:13,543 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:13] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:23:13,553 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:13] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:23:15,832 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:15] "GET /about HTTP/1.1" 200 -
+2026-03-26 18:23:15,901 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:15] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:23:15,905 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:15] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:23:17,476 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:17] "GET /feedback HTTP/1.1" 200 -
+2026-03-26 18:23:17,520 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:23:17,529 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:17] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:23:19,675 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:19] "GET /login HTTP/1.1" 200 -
+2026-03-26 18:23:19,783 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:19] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:23:19,798 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:19] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:23:23,889 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:23] "GET / HTTP/1.1" 200 -
+2026-03-26 18:23:23,962 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:23] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 18:23:23,964 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:23:23] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 18:24:35,119 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "GET / HTTP/1.1" 200 -
+2026-03-26 18:24:35,230 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "GET /static/css/styles.css HTTP/1.1" 200 -
+2026-03-26 18:24:35,233 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "GET /static/js/scripts.js HTTP/1.1" 200 -
+2026-03-26 18:24:35,848 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "[33mGET /assets/transformers.web-d4ee4a3d.js HTTP/1.1[0m" 404 -
+2026-03-26 18:24:35,849 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "[33mGET /assets/index-48d53a4d.js HTTP/1.1[0m" 404 -
+2026-03-26 18:24:35,852 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "[33mGET /assets/tokens-5f27f274.js HTTP/1.1[0m" 404 -
+2026-03-26 18:24:35,858 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "[33mGET /assets/routes-e83c81f9.js HTTP/1.1[0m" 404 -
+2026-03-26 18:24:35,864 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:35] "[33mGET /assets/index-4269cba7.js HTTP/1.1[0m" 404 -
+2026-03-26 18:24:36,329 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 18:24:36] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-26 19:43:40,537 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 19:43:41,294 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-26 19:43:41,294 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-26 19:43:41,296 - werkzeug - INFO -  * Restarting with stat
+2026-03-26 19:43:43,045 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 19:43:43,178 - werkzeug - WARNING -  * Debugger is active!
+2026-03-26 19:43:43,193 - werkzeug - INFO -  * Debugger PIN: 493-363-047
+2026-03-26 19:44:05,862 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:05] "GET /register HTTP/1.1" 200 -
+2026-03-26 19:44:05,987 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:05] "GET /static/css/styles.css HTTP/1.1" 200 -
+2026-03-26 19:44:06,008 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:06] "GET /static/js/scripts.js HTTP/1.1" 200 -
+2026-03-26 19:44:06,174 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:06] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-26 19:44:40,575 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:40] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-03-26 19:44:40,596 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:40] "GET /login HTTP/1.1" 200 -
+2026-03-26 19:44:40,622 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:44:40,624 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:40] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:44:59,600 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:59] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-03-26 19:44:59,622 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:59] "GET / HTTP/1.1" 200 -
+2026-03-26 19:44:59,647 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:59] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:44:59,654 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:44:59] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:45:56,907 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:45:56] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 19:46:15,049 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:46:15] "GET / HTTP/1.1" 200 -
+2026-03-26 19:46:15,081 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:46:15] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:46:15,088 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:46:15] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:47:51,067 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:47:51] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 19:47:58,796 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:47:58] "GET /dashboard HTTP/1.1" 200 -
+2026-03-26 19:47:58,815 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:47:58] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:47:58,816 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:47:58] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:48:03,898 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:48:03] "GET / HTTP/1.1" 200 -
+2026-03-26 19:48:03,917 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:48:03] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:48:03,929 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:48:03] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:49:09,400 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:09] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 19:49:13,188 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:13] "GET /dashboard HTTP/1.1" 200 -
+2026-03-26 19:49:13,207 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:13] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:49:13,209 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:13] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:49:23,630 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:23] "[35m[1mPOST /api/retrain HTTP/1.1[0m" 500 -
+2026-03-26 19:49:41,930 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:41] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 19:49:45,375 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:45] "GET /dashboard HTTP/1.1" 200 -
+2026-03-26 19:49:45,396 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:45] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:49:45,404 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:45] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 19:49:52,600 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:52] "GET / HTTP/1.1" 200 -
+2026-03-26 19:49:52,624 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:52] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 19:49:52,631 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 19:49:52] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:00:50,497 - werkzeug - INFO -  * Detected change in 'D:\\Antigravity\\AI-powered-Phishing-Email-detector-with-emotional-deception-score-main\\logic\\detector.py', reloading
+2026-03-26 20:00:51,236 - werkzeug - INFO -  * Restarting with stat
+2026-03-26 20:00:53,754 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 20:00:53,983 - werkzeug - WARNING -  * Debugger is active!
+2026-03-26 20:00:53,994 - werkzeug - INFO -  * Debugger PIN: 493-363-047
+2026-03-26 20:01:28,213 - werkzeug - INFO -  * Detected change in 'D:\\Antigravity\\AI-powered-Phishing-Email-detector-with-emotional-deception-score-main\\app.py', reloading
+2026-03-26 20:01:28,444 - werkzeug - INFO -  * Restarting with stat
+2026-03-26 20:01:30,131 - PhishingDetector - INFO - ML models loaded successfully.
+2026-03-26 20:01:30,264 - werkzeug - WARNING -  * Debugger is active!
+2026-03-26 20:01:30,274 - werkzeug - INFO -  * Debugger PIN: 493-363-047
+2026-03-26 20:03:19,551 - PhishingDetector - INFO - Analyzing URL: http://google.com
+2026-03-26 20:03:19,579 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:03:19] "POST /api/scan/url HTTP/1.1" 200 -
+2026-03-26 20:05:06,845 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:06] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:06,969 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:06] "GET /static/js/scripts.js HTTP/1.1" 200 -
+2026-03-26 20:05:06,969 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:06] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:08,426 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:08] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:08,453 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:08] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:08,462 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:08] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:05:09,334 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:09] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:09,352 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:09] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:09,361 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:09] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:05:13,795 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:13] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:13,817 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:13] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:13,819 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:13] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:05:15,677 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:15] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:15,696 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:15] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:15,702 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:15] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:05:26,910 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:26] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 20:05:49,470 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:49] "GET / HTTP/1.1" 200 -
+2026-03-26 20:05:49,498 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:49] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:05:49,506 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:05:49] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:06:06,705 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:06:06] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 20:06:15,861 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:06:15] "GET / HTTP/1.1" 200 -
+2026-03-26 20:06:15,881 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:06:15] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-03-26 20:06:15,891 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:06:15] "[36mGET /static/js/scripts.js HTTP/1.1[0m" 304 -
+2026-03-26 20:06:29,613 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:06:29] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 20:07:18,564 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:07:18] "POST /api/scan/file HTTP/1.1" 200 -
+2026-03-26 20:12:39,029 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:12:39] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-03-26 20:12:39,079 - werkzeug - INFO - 127.0.0.1 - - [26/Mar/2026 20:12:39] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -

@@ -27,30 +27,25 @@ except Exception as e:
 
 def get_risk_level(score: float) -> str:
     """
-    Maps score (0-100) to 4-level risk classification.
-    Safe (0-30), Likely Safe (31-50), Suspicious (51-70), High Risk (71-100)
+    Maps score (0-100) to 4-level risk classification strictly based on prompt rules.
+    0-10: Safe, 11-40: Low Risk, 41-70: Medium Risk, 71-100: High Risk
     """
-    if score >= 71:
-        return "High Risk"
-    elif score >= 51:
-        return "Suspicious"
-    elif score >= 31:
-        return "Likely Safe"
-    else:
-        return "Safe"
+    if score >= 71: return "High Risk"
+    elif score >= 41: return "Medium Risk"
+    elif score >= 11: return "Low Risk"
+    else: return "Safe"
+
+def generate_recommendation(verdict: str, type: str) -> str:
+    if verdict == "Safe": return "No action needed. The content appears safe."
+    elif verdict == "Low Risk": return "Exercise mild caution. Do not share sensitive information unless fully verified."
+    elif verdict == "Medium Risk": return "Proceed with caution. Verify the sender/domain independently before clicking links."
+    else: return f"DO NOT OPEN OR INTERACT. Delete this {type} immediately."
 
 def analyze_url(url: str) -> dict:
-    """
-    Analyzes a URL using a weighted hybrid approach (Heuristics + ML).
-    Higher score (0-100) means higher risk.
-    """
-    risk_score = 25.0 # Starting Neutral-Likely Safe base
-    explanations = []
-    
-    # Track signal counts
-    strong_signals = 0
-    weak_signals = 0
-    safe_signals = 0
+    risk_score = 0.0 # Strict: start at 0
+    reasons = []
+    red_flags = []
+    safe_signals = []
     
     lower_url = url.lower()
     logger.info(f"Analyzing URL: {url}")
@@ -58,141 +53,103 @@ def analyze_url(url: str) -> dict:
     # 1. Strong High-Risk Indicators
     ip_regex = r"(?:[0-9]{1,3}\.){3}[0-9]{1,3}"
     if re.search(ip_regex, lower_url):
-        risk_score += 35
-        strong_signals += 2
-        explanations.append("URL uses a direct IP address, a critical indicator of phishing.")
+        risk_score += 40
+        red_flags.append("URL uses a direct IP address instead of a domain name.")
+        reasons.append("Legitimate services use domains, not raw IPs.")
 
     if "@" in lower_url:
         risk_score += 40
-        strong_signals += 2
-        explanations.append("URL contains '@' character, often used to hide the true destination.")
+        red_flags.append("Contains '@' symbol designed to hide the true destination.")
+        reasons.append("Use of '@' in URLs is a common obfuscation technique.")
 
-    # Suspicious keywords
     phish_keywords = ["login", "verify", "account", "update", "bank", "confirm", "signin", "secure-login", "auth", "billing"]
     lure_keywords = ["mod", "apk", "extra", "free", "working", "cracked", "bonus", "winner", "reward", "link", "download"]
     
     matched_phish = [kw for kw in phish_keywords if kw in lower_url]
-    matched_lures = [kw for kw in lure_keywords if kw in lower_url]
-    
     if matched_phish:
         risk_score += 25
-        strong_signals += 1
-        explanations.append(f"Contains high-risk credential harvesting keywords: {', '.join(matched_phish)}.")
-    
-    if matched_lures:
-        # Increase weight per lure if found in the domain name specifically
-        domain_match = re.search(r"https?://(?:www\.)?([^/]+)", lower_url)
-        domain_only = domain_match.group(1) if domain_match else ""
-        
-        lures_in_domain = [kw for kw in lure_keywords if kw in domain_only]
-        if len(lures_in_domain) >= 2:
-            risk_score += 35 # Strong signal if domain is literally "GenericLureGenericLure.com"
-            strong_signals += 1
-            explanations.append(f"Domain structure is suspiciously composed of multiple lure keywords: {', '.join(lures_in_domain)}.")
-        else:
-            risk_score += 15
-            weak_signals += 1
-            explanations.append(f"Contains lure keywords (e.g., {', '.join(matched_lures)}) often used to attract victims.")
+        red_flags.append(f"Suspicious credential harvesting keywords: {', '.join(matched_phish)}.")
+        reasons.append("URL contains words often used in phishing attacks to steal credentials.")
 
-    # Look-alike domains (Mimicry)
+    domain_match = re.search(r"https?://(?:www\.)?([^/]+)", lower_url)
+    domain_only = domain_match.group(1) if domain_match else ""
+    
+    lures_in_domain = [kw for kw in lure_keywords if kw in domain_only]
+    if len(lures_in_domain) >= 2:
+        risk_score += 35
+        red_flags.append(f"Domain is exclusively composed of lure keywords: {', '.join(lures_in_domain)}.")
+    elif [kw for kw in lure_keywords if kw in lower_url]:
+        risk_score += 15
+        red_flags.append("URL contains generic lures to attract victims.")
+
     look_alikes = ['g00gle', 'paypa1', 'micros0ft', 'rnicrosoft', 'amaz0n', 'faceb00k', 'happym0d', 'netf1ix']
     if any(variant in lower_url for variant in look_alikes):
         risk_score += 50
-        strong_signals += 2
-        explanations.append("Deceptive URL structure detected (brand mimicry).")
+        red_flags.append("Spoofed or exact-match typosquatted domain identity.")
+        reasons.append("The domain name mimics a known brand.")
 
-    # 2. Weak High-Risk Indicators
+    zero_width_pattern = r"[\u200b-\u200d\ufeff]"
+    if re.search(zero_width_pattern, lower_url):
+        risk_score += 50
+        red_flags.append("Indiscernible zero-width characters detected (Stealth Phishing).")
+        
+    if "xn--" in lower_url:
+        risk_score += 40
+        red_flags.append("Punycode detected, likely a homograph attack.")
+
     if lower_url.count(".") > 4:
         risk_score += 15
-        weak_signals += 1
-        explanations.append("Excessive subdomains detected (URL obfuscation).")
-
-    if len(url) > 85:
-        risk_score += 10
-        weak_signals += 1
-        explanations.append("Unusually long URL length (weak indicator).")
-
-    if "-" in lower_url:
-        risk_score += 5
-        weak_signals += 1
-        explanations.append("Use of hyphens in domain.")
+        reasons.append("Excessive subdomains detected, often used to bypass filters.")
 
     suspicious_tlds = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".site", ".work", ".shop", ".online"]
     if any(lower_url.endswith(tld) or (tld + "/") in lower_url for tld in suspicious_tlds):
         risk_score += 15
-        weak_signals += 1
-        explanations.append("Uses a high-risk Top-Level Domain (TLD).")
+        reasons.append("Uses a high-risk Top-Level Domain (TLD).")
 
-    # 3. Safe Indicators
+    # Safe Indicators
     if not lower_url.startswith("https://"):
         risk_score += 20
-        explanations.append("Insecure HTTP connection.")
-    else:
-        risk_score -= 5 # Minor reduction for HTTPS
+        reasons.append("Insecure HTTP connection.")
+    elif not red_flags:
+        safe_signals.append("Uses secure HTTPS connection.")
+        
+    if domain_match and domain_only.count(".") == 1 and not any(kw in domain_only for kw in phish_keywords + lure_keywords):
+        if not red_flags:
+            safe_signals.append("Clean, standard domain structure.")
 
-    domain_match = re.search(r"https?://(?:www\.)?([^/]+)", lower_url)
-    if domain_match:
-        domain = domain_match.group(1)
-        if domain.count(".") == 1 and not any(kw in domain for kw in phish_keywords + lure_keywords):
-            risk_score -= 10
-            safe_signals += 1
-            explanations.append("Standard, clean domain structure.")
+    final_score = max(0, min(100, risk_score))
+    # Strict rule: safe default is 0-5%
+    if final_score == 0 and not red_flags and not reasons:
+        final_score = 5.0
+        reasons.append("No suspicious patterns detected.")
+        safe_signals.append("URL appears completely standard.")
 
-    # Final logic
-    if strong_signals == 0:
-        final_score = min(risk_score, 45.0)
-    else:
-        final_score = risk_score
-
-    final_score = max(0, min(100, final_score))
-    verdict = get_risk_level(final_score)
-
-    # --- STEALTH/INDISCERNIBLE THREAT DETECTION ---
-    # Detect Zero-Width Characters (invisible to the naked eye)
-    zero_width_pattern = r"[\u200b-\u200d\ufeff]"
-    if re.search(zero_width_pattern, lower_url):
-        risk_score += 50
-        strong_signals += 2
-        explanations.append("Indiscernible Threat: Invisible characters detected in URL (Stealth Phishing).")
-
-    # Punycode / Homoglyph Detection
-    if "xn--" in lower_url:
-        risk_score += 40
-        strong_signals += 2
-        explanations.append("Indiscernible Threat: Punycode detected, often used for homograph attacks.")
-
-    # --- FINAL CALCULATIONS ---
-    if strong_signals == 0:
-        final_score = min(risk_score, 45.0)
-    else:
-        final_score = risk_score
-
-    final_score = max(0, min(100, final_score))
-    verdict = get_risk_level(final_score)
-
-    # Simplified Steps (Old Requested Style)
-    steps = [
-        {"name": "Database Check", "status": "safe" if not any(variant in lower_url for variant in look_alikes) else "danger", 
-         "details": "Verified against known phishing databases." if not any(variant in lower_url for variant in look_alikes) else "MATCH FOUND: Suspicious domain variation detected."},
-        {"name": "Structure Analysis", "status": "safe" if final_score < 51 else "danger", 
-         "details": "Clean URL structure verified." if final_score < 51 else "Flagged by threat intelligence for suspicious structural patterns."}
-    ]
+    verdict_level = get_risk_level(final_score)
+    summary = f"This URL is categorized as {verdict_level}."
 
     return {
-        "verdict": verdict,
-        "score": round(final_score, 2),
-        "steps": steps,
-        "explanations": explanations
+        "risk_score": float(f"{final_score:.2f}"),
+        "risk_level": verdict_level,
+        "verdict": summary,
+        "reasons": reasons,
+        "red_flags": red_flags,
+        "safe_signals": safe_signals,
+        "recommendation": generate_recommendation(verdict_level, "link"),
+        "score": float(f"{final_score:.2f}") 
     }
 
-def analyze_email(text: str) -> dict:
-    """
-    Analyzes email content using a hybrid approach.
-    """
-    risk_score = 20.0
-    explanations = []
+def analyze_email(text: str, sender_domain: str = "") -> dict:
+    risk_score = 0.0
+    reasons = []
+    red_flags = []
+    safe_signals = []
+    
     lower_text = text.lower()
     
+    trusted_domains = ["amazon.in", "google.com", "microsoft.com", "apple.com", "github.com"]
+    if sender_domain and any(sender_domain.lower().endswith(td) for td in trusted_domains):
+        safe_signals.append(f"Sender domain ({sender_domain}) is a known trusted organization.")
+
     ml_confidence = 0.0
     if ML_AVAILABLE:
         try:
@@ -200,83 +157,103 @@ def analyze_email(text: str) -> dict:
             probs = email_model.predict_proba([text])[0]
             ml_confidence = float(max(probs))
             if label == 'phishing':
-                risk_score += 40 * ml_confidence
-                explanations.append(f"AI identifies phishing patterns ({ml_confidence:.1%} confidence).")
+                risk_score += 50 * ml_confidence
+                red_flags.append(f"AI identified phishing linguistic patterns ({ml_confidence:.1%} confidence).")
             elif label == 'suspicious':
-                risk_score += 20 * ml_confidence
-                explanations.append(f"AI flags content as suspicious ({ml_confidence:.1%} confidence).")
+                risk_score += 25 * ml_confidence
+                reasons.append(f"AI flagged content as mildly suspicious.")
             else:
-                risk_score -= 15 * ml_confidence
-                explanations.append(f"AI identifies content as legitimate ({ml_confidence:.1%} confidence).")
+                safe_signals.append(f"AI classifies this content as natural/legitimate.")
         except: pass
 
-    # Heuristics
-    if any(w in lower_text for w in ["urgent", "immediately", "24 hours", "suspended"]):
+    urgent_pattern = r'\b(urgent|immediately|24 hours|suspended|action required)\b'
+    if re.search(urgent_pattern, lower_text):
         risk_score += 25
-        explanations.append("detected urgent language pressure.")
+        red_flags.append("Creates artificial urgency or fear (e.g., account suspension).")
     
-    if any(w in lower_text for w in ["winner", "prize", "refund", "bonus"]):
+    lure_pattern = r'\b(winner|prize|refund|bonus|lottery)\b'
+    if re.search(lure_pattern, lower_text):
         risk_score += 20
-        explanations.append("Email contains generic lures.")
+        reasons.append("Email contains deceptive lures like prizes or bonuses.")
+        
+    fin_pattern = r'\b(password|otp|ssn|social security|credit card|wire transfer)\b'
+    if re.search(fin_pattern, lower_text):
+        risk_score += 30
+        red_flags.append("Requests highly sensitive personal or financial information.")
+
+    if safe_signals and not red_flags and risk_score < 40:
+        risk_score = min(risk_score, 10.0)
 
     final_score = max(0, min(100, risk_score))
-    verdict = get_risk_level(final_score)
+    
+    if final_score == 0 and not red_flags and not reasons:
+        final_score = 2.0
+        reasons.append("Normal conversational or professional language without threats.")
+        safe_signals.append("No obvious malicious signals found.")
 
-    # EDS Breakdown (Emotional Deception Score)
+    verdict_level = get_risk_level(final_score)
+    summary = f"This email is categorized as {verdict_level} based on analysis."
+
     eds_breakdown = {
-        "fear": 0.45 if "suspended" in lower_text else 0.0,
-        "urgency": 0.85 if "urgent" in lower_text or "immediately" in lower_text else 0.0,
-        "trust": 0.30 if "verify" in lower_text else 0.0,
-        "greed": 0.70 if "winner" in lower_text or "bonus" in lower_text else 0.0,
-        "authority": 0.50 if "official" in lower_text or "admin" in lower_text else 0.0
+        "fear": 0.45 if re.search(r'\b(suspended|block|close)\b', lower_text) else 0.0,
+        "urgency": 0.85 if re.search(r'\b(urgent|immediately)\b', lower_text) else 0.0,
+        "trust": 0.30 if re.search(r'\b(verify|secure)\b', lower_text) else 0.0,
+        "greed": 0.70 if re.search(r'\b(winner|bonus|refund)\b', lower_text) else 0.0,
+        "authority": 0.50 if re.search(r'\b(official|admin|support)\b', lower_text) else 0.0
     }
-
-    # Average score for emotional deception
-    emotional_deception_score = sum(eds_breakdown.values()) / len(eds_breakdown)
+    eds_score = sum(eds_breakdown.values()) / len(eds_breakdown)
 
     return {
-        "verdict": verdict,
-        "score": round(final_score, 2),
-        "steps": [
-            {"name": "Pattern Recognition", "status": "safe" if final_score < 31 else ("warning" if final_score < 51 else "danger"), "details": "Verified internal message patterns."},
-            {"name": "Sentiment Analysis", "status": "safe" if "urgent" not in lower_text else "warning", "details": "Checking for social engineering pressure tags."}
-        ],
-        "explanations": explanations,
+        "risk_score": float(f"{final_score:.2f}"),
+        "risk_level": verdict_level,
+        "verdict": summary,
+        "reasons": reasons,
+        "red_flags": red_flags,
+        "safe_signals": safe_signals,
+        "recommendation": generate_recommendation(verdict_level, "email"),
         "phishing_probability": round(final_score / 100.0, 4),
-        "emotional_deception_score": round(emotional_deception_score, 4),
+        "emotional_deception_score": round(eds_score, 4),
         "confidence": round(ml_confidence or 0.85, 4),
-        "eds_breakdown": eds_breakdown
+        "eds_breakdown": eds_breakdown,
+        "score": float(f"{final_score:.2f}")
     }
 
 def analyze_file(file_name: str) -> dict:
-    """
-    Analyzes a filename for risk.
-    """
-    risk_score = 10.0
+    risk_score = 0.0
+    reasons = []
+    red_flags = []
+    safe_signals = []
+    
     lower_name = file_name.lower()
-    explanations = []
 
-    if any(lower_name.endswith(ext) for ext in [".exe", ".bat", ".vbs", ".js"]):
-        risk_score += 50
-        explanations.append("Dangerous file extension detected.")
+    dangerous_exts = [".exe", ".bat", ".vbs", ".js", ".cmd", ".ps1", ".jar", ".scr"]
+    if any(lower_name.endswith(ext) for ext in dangerous_exts):
+        risk_score += 80
+        red_flags.append("Dangerous, highly-executable file extension detected.")
+        reasons.append(f"Files like this can infect the system with malware.")
+    else:
+        safe_signals.append("Standard file type (not immediately dangerous).")
 
     if lower_name.count(".") > 1:
         risk_score += 30
-        explanations.append("Double extension detected.")
+        red_flags.append("Double extension detected (e.g., summary.pdf.exe).")
+        reasons.append("Often used to disguise malicious scripts as innocuous documents.")
 
     final_score = max(0, min(100, risk_score))
-    verdict = get_risk_level(final_score)
+    if final_score == 0 and not red_flags:
+        final_score = 0.0
+        reasons.append("Filename structure appears completely normal.")
+
+    verdict_level = get_risk_level(final_score)
+    summary = f"This file is categorized as {verdict_level}."
 
     return {
-        "verdict": verdict,
-        "score": round(final_score, 2),
-        "steps": [
-            {"name": "Extension Check", "status": "safe" if not any(lower_name.endswith(ext) for ext in [".exe", ".bat", ".vbs", ".js"]) else "danger", 
-             "details": "Safe file type" if not any(lower_name.endswith(ext) for ext in [".exe", ".bat", ".vbs", ".js"]) else "Detected executable or script extension."},
-            {"name": "Double Extension", "status": "safe" if lower_name.count(".") <= 1 else "danger", 
-             "details": "Single extension found" if lower_name.count(".") <= 1 else "Found multiple hidden extensions."},
-            {"name": "Heuristic Scan", "status": "safe" if final_score < 51 else "danger", 
-             "details": "No malicious patterns" if final_score < 51 else "Detected potential malicious payload markers."}
-        ],
-        "explanations": explanations
+        "risk_score": float(f"{final_score:.2f}"),
+        "risk_level": verdict_level,
+        "verdict": summary,
+        "reasons": reasons,
+        "red_flags": red_flags,
+        "safe_signals": safe_signals,
+        "recommendation": generate_recommendation(verdict_level, "file"),
+        "score": float(f"{final_score:.2f}")
     }

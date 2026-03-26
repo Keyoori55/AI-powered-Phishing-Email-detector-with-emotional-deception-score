@@ -29,57 +29,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderResult(data) {
         const resultContainer = document.getElementById('result-container');
-        const verdict = data.verdict;
+        const riskLevel = data.risk_level;
         
-        let labelText = 'PHISHING RISK';
-        let displayScore = data.score;
-        let verdictText = verdict;
+        let labelText = 'RISK SCORE';
+        let displayScore = data.risk_score;
+        let verdictText = riskLevel;
         let badgeColor = '#dc2626';
         let badgeBg = '#fef2f2';
         let badgeBorder = '1px solid #fee2e2';
         let badgeIcon = 'alert-triangle';
 
-        if (verdict === 'Safe' || verdict === 'Likely Safe') {
+        if (riskLevel === 'Safe') {
             badgeColor = '#16a34a';
             badgeBg = '#f0fdf4';
             badgeBorder = '1px solid #dcfce7';
             badgeIcon = 'shield-check';
-            verdictText = 'Safe to Open';
-        } else if (verdict === 'Suspicious') {
+            verdictText = 'Safe';
+        } else if (riskLevel === 'Low Risk') {
+            badgeColor = '#3b82f6';
+            badgeBg = '#eff6ff';
+            badgeBorder = '1px solid #dbeafe';
+            badgeIcon = 'info';
+            verdictText = 'Low Risk';
+        } else if (riskLevel === 'Medium Risk') {
             badgeColor = '#d97706';
             badgeBg = '#fffbeb';
             badgeBorder = '1px solid #fef3c7';
             badgeIcon = 'alert-circle';
-            verdictText = 'Suspicious';
-        } else if (verdict === 'High Risk' || verdict === 'threat-detected') {
+            verdictText = 'Medium Risk';
+        } else if (riskLevel === 'High Risk') {
             badgeColor = '#dc2626';
             badgeBg = '#fef2f2';
             badgeBorder = '1px solid #fee2e2';
             badgeIcon = 'alert-triangle';
-            verdictText = 'Threat Detected';
+            verdictText = 'High Risk';
         }
 
         let stepsHtml = '';
-        data.steps.forEach(step => {
-            let icon = 'alert-triangle';
-            let iconColor = '#dc2626';
-            if (step.status === 'safe') {
-                icon = 'check-circle';
-                iconColor = '#16a34a';
-            } else if (step.status === 'warning') {
-                icon = 'alert-circle';
-                iconColor = '#d97706';
-            }
-
-            stepsHtml += `
-            <div class="resultBox" style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 1rem; border: 1px solid #f1f5f9;">
-                <i data-lucide="${icon}" style="color: ${iconColor}; width: 24px; height: 24px; flex-shrink: 0;"></i>
-                <div>
-                    <h4 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: #1e293b;">${step.name}</h4>
-                    <p style="margin: 0.15rem 0 0 0; font-size: 0.875rem; color: #64748b;">${step.details}</p>
-                </div>
+        
+        if (data.verdict) {
+            stepsHtml += `<div style="margin-bottom: 1.5rem; padding: 1rem; background: #f8fafc; border-left: 4px solid ${badgeColor}; border-radius: 4px;">
+                <strong style="color: #1e293b;">Verdict:</strong> <span style="color: #475569;">${data.verdict}</span>
             </div>`;
-        });
+        }
+
+        if (data.red_flags && data.red_flags.length > 0) {
+            stepsHtml += '<h3 style="margin-top:1.5rem; font-size:1.1rem; color:#dc2626; display:flex; align-items:center; gap:0.5rem;"><i data-lucide="alert-triangle" style="width:20px;height:20px;"></i> Critical Red Flags</h3><ul style="color:#475569; padding-left:1.5rem; margin-top:0.5rem;">';
+            data.red_flags.forEach(rf => { stepsHtml += `<li style="margin-bottom:0.5rem;">${rf}</li>`; });
+            stepsHtml += '</ul>';
+        }
+
+        if (data.reasons && data.reasons.length > 0) {
+            stepsHtml += '<h3 style="margin-top:1.5rem; font-size:1.1rem; color:#1e293b;">Analysis Reasons</h3><ul style="color:#475569; padding-left:1.5rem; margin-top:0.5rem;">';
+            data.reasons.forEach(r => { stepsHtml += `<li style="margin-bottom:0.5rem;">${r}</li>`; });
+            stepsHtml += '</ul>';
+        }
+
+        if (data.safe_signals && data.safe_signals.length > 0) {
+            stepsHtml += '<h3 style="margin-top:1.5rem; font-size:1.1rem; color:#16a34a; display:flex; align-items:center; gap:0.5rem;"><i data-lucide="shield-check" style="width:20px;height:20px;"></i> Safe Signals</h3><ul style="color:#475569; padding-left:1.5rem; margin-top:0.5rem;">';
+            data.safe_signals.forEach(ss => { stepsHtml += `<li style="margin-bottom:0.5rem;">${ss}</li>`; });
+            stepsHtml += '</ul>';
+        }
+
+        if (data.recommendation) {
+            stepsHtml += `<div style="margin-top: 1.5rem; padding: 1rem; background: #f8fafc; border-left: 4px solid #1e293b; border-radius: 4px;">
+                <strong style="color: #1e293b;">Recommendation:</strong> <span style="color: #475569;">${data.recommendation}</span>
+            </div>`;
+        }
 
         const html = `
         <div class="resultWrapper" style="margin-top: 2rem; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2.5rem; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); max-width: 850px; margin-left: auto; margin-right: auto;">
@@ -126,9 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const scorePath = document.getElementById('score-path');
         const scoreText = document.getElementById('score-text');
         
-        let strokeColor = '#16a34a'; // Default safe green
-        if (displayScore >= 51) strokeColor = '#dc2626'; // High risk red
-        else if (displayScore >= 31) strokeColor = '#f59e0b'; // Suspicious orange
+        let strokeColor = '#16a34a'; // Safe
+        if (displayScore >= 71) strokeColor = '#dc2626'; // High Risk
+        else if (displayScore >= 41) strokeColor = '#f59e0b'; // Medium Risk
+        else if (displayScore >= 11) strokeColor = '#3b82f6'; // Low Risk
 
         let current = 0;
         const duration = 1200;
